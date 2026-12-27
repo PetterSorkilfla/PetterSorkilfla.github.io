@@ -157,6 +157,49 @@ footer{
     color: var(--cocoa);
 }
 
+.calculator{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: var(--sage);
+}
+
+.calculator label{
+    font-weight: bold;
+}
+
+.calculator label span{
+    font-weight: normal;
+}
+
+.calculator input{
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 2px solid var(--olive);
+    border-radius: 8px;
+    background-color: var(--offwhite);
+    color: var(--cocoa);
+    font-size: 1.3rem;
+}
+
+.calculator output{
+    grid-column: 1 / -1;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: var(--cocoa);
+    color: var(--offwhite);
+    text-align: center;
+}
+
+.calculator output strong{
+    display: block;
+    font-size: 2.4rem;
+}
+
 .cards{
     display: flex;
     flex-direction: column;
@@ -186,6 +229,10 @@ footer{
 
     .intro .profilepic{
         align-self: center;
+    }
+
+    .calculator label span{
+        display: block;
     }
 
     .project-card .cover-row{
@@ -464,5 +511,95 @@ div.cover{
     .chart-row{
         grid-template-columns: 90px 1fr 70px;
         gap: 8px;
+    }
+}
+
+/* Brewery */
+.brew-code{
+    font-size: 0.6em;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.project-card .brew-code{
+    font-size: 0.8em;
+    font-weight: normal;
+}
+
+.brew-sort select{
+    margin-left: 6px;
+    padding: 8px 10px;
+    border: 2px solid var(--linkc);
+    border-radius: 8px;
+    background-color: var(--offwhite);
+    color: var(--textc);
+    font-size: 1rem;
+}
+
+.brew-card img{
+    flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    background-color: white;
+}
+
+.brew-top{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+    margin-top: 18px;
+}
+
+.brew-top img{
+    flex: 1 1 260px;
+    min-width: 0;
+    max-width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.brew-info{
+    flex: 1 1 280px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background-color: var(--beige);
+    line-height: 1.4;
+}
+
+.brew-info div{
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    gap: 12px;
+    padding: 4px 0;
+}
+
+.brew-info dt{
+    font-weight: bold;
+}
+
+.brew-top ~ .text ul, .brew-top ~ .text ol{
+    padding-left: 1.4rem;
+}
+
+.brew-top ~ .text table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.brew-top ~ .text th, .brew-top ~ .text td{
+    padding: 6px 10px 6px 0;
+    border-bottom: 1px solid var(--beige);
+    text-align: left;
+    vertical-align: top;
+}
+
+@media (max-width: 560px){
+    .brew-card img{
+        width: 100%;
+        height: 200px;
     }
 }

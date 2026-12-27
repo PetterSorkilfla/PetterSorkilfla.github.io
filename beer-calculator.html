@@ -1,0 +1,61 @@
+---
+layout: default
+title: Ølkalkulator
+description: Skriv inn OG og FG og se hvor sterkt ølet er.
+lang: nb
+---
+<p class="back"><a href="/brewery.html">← Bryggeriet</a></p>
+<h1>Ølkalkulator</h1>
+<div class="text">
+    <p>Hvor sterkt er ølet? Skriv inn målingene fra før og etter gjæring.</p>
+    <form id="calculator" class="calculator">
+        <label>OG <span>før gjæring</span>
+            <input id="og" inputmode="decimal" autocomplete="off" placeholder="1.050">
+        </label>
+        <label>FG <span>etter gjæring</span>
+            <input id="fg" inputmode="decimal" autocomplete="off" placeholder="1.010">
+        </label>
+        <output id="result" for="og fg">
+            <strong id="abv">– %</strong>
+            <span id="note">Fyll inn begge tallene</span>
+        </output>
+    </form>
+    <noscript>Kalkulatoren trenger JavaScript.</noscript>
+    <h2>Slik virker det</h2>
+    <p>Gjæren gjør sukker om til alkohol, så ølet blir lettere mens det gjærer. Forskjellen viser hvor mye alkohol det har blitt:</p>
+    <p><strong>ABV = (OG − FG) × 131,25</strong></p>
+    <p>Dette er et vanlig anslag for hjemmebrygging. Det blir mindre nøyaktig for veldig sterkt øl. Måler du med refraktometer etter at gjæringen har startet, må tallet korrigeres først, fordi alkoholen forstyrrer målingen.</p>
+</div>
+<script>
+    const form = document.getElementById('calculator');
+    const [og, fg, abv, note] = ['og', 'fg', 'abv', 'note'].map((id) => document.getElementById(id));
+
+    // Accepts 1.050, 1,050 and 1050
+    function gravity(input) {
+        const text = input.value.trim().replace(',', '.');
+        if (!/^\d+(\.\d*)?$/.test(text)) return NaN;
+        const number = Number(text);
+        return number >= 900 ? number / 1000 : number;
+    }
+
+    function show(result, message) {
+        abv.textContent = result;
+        note.textContent = message;
+    }
+
+    function calculate() {
+        if (!og.value.trim() || !fg.value.trim()) return show('– %', 'Fyll inn begge tallene');
+        const start = gravity(og);
+        const end = gravity(fg);
+        if (!(start > 1 && start < 1.2 && end > 0.98 && end < 1.2)) {
+            return show('– %', 'Bruk tall som 1.050 og 1.010');
+        }
+        if (end > start) return show('– %', 'FG skal være lavere enn OG. Har du byttet om?');
+        const eaten = Math.round((start - end) / (start - 1) * 100);
+        show(`${((start - end) * 131.25).toFixed(1).replace('.', ',')} %`, `alkohol. Tilsynelatende utgjæring: ${eaten} %`);
+    }
+
+    form.addEventListener('input', calculate);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    calculate();
+</script>

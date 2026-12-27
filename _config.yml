@@ -4,6 +4,12 @@ url: https://pettersorkilfla.github.io
 lang: en
 timezone: Europe/Oslo
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+collections:
+  brews:
+    output: true
+    permalink: /brewery/:name:output_ext
 defaults:
   - scope: {path: "", type: posts}
     values: {layout: entry}
+  - scope: {path: "", type: brews}
+    values: {layout: brew, lang: nb}

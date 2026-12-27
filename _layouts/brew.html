@@ -1,0 +1,24 @@
+---
+layout: default
+main_class: article
+---
+<p class="back"><a href="/brewery.html">← Bryggeriet</a></p>
+<h1>{{ page.title }} <span class="brew-code">{{ page.code }}</span></h1>
+<div class="brew-top">
+    {% if page.image %}<img src="{{ page.image }}" alt="{{ page.image_alt | escape }}">{% endif %}
+    <dl class="brew-info">
+        {% if page.rating %}<div><dt>Rating</dt><dd class="brew-rating">{{ page.rating }}</dd></div>{% endif %}
+        {% if page.date_text %}<div><dt>Bryggedato</dt><dd>{{ page.date_text }}</dd></div>{% endif %}
+        {% if page.style %}<div><dt>Type brygg</dt><dd>{{ page.style }}</dd></div>{% endif %}
+        {% if page.abv %}<div><dt>ABV</dt><dd>{{ page.abv }}</dd></div>{% endif %}
+        {% if page.og %}<div><dt>OG</dt><dd>{{ page.og }}</dd></div>{% endif %}
+        {% if page.fg %}<div><dt>FG</dt><dd>{{ page.fg }}</dd></div>{% endif %}
+        {% if page.volume %}<div><dt>Volum</dt><dd>{{ page.volume }}</dd></div>{% endif %}
+        {% if page.price %}<div><dt>Pris</dt><dd>{{ page.price }}</dd></div>{% endif %}
+        {% if page.recipe %}<div><dt>Oppskrift</dt><dd>{{ page.recipe }}</dd></div>{% endif %}
+        {% if page.brewers %}<div><dt>Brygget av</dt><dd>{{ page.brewers }}</dd></div>{% endif %}
+    </dl>
+</div>
+<div class="text">
+{{ content }}
+</div>
