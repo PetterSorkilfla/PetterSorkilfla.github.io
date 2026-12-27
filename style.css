@@ -115,3 +115,34 @@ footer{
     flex-direction: column;
     gap: 25px;
 }
+
+.books{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 2rem;
+}
+
+.books li{
+    background-color: var(--buttonc);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.books h2{
+    font-size: 1.1rem;
+}
+
+.stars.rated{
+    font-size: 1.3rem;
+    color: transparent;
+    background: linear-gradient(90deg, var(--textc) var(--filled), #B5D3C9 var(--filled));
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.books .comment{
+    margin-top: 8px;
+    white-space: pre-line;
+}
