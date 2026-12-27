@@ -492,3 +492,77 @@ div.cover{
         gap: 8px;
     }
 }
+
+/* Travel */
+.trip{
+    margin-top: 2.5rem;
+}
+
+.trip-text{
+    margin-top: 10px;
+    line-height: 1.4;
+}
+
+.gallery{
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.gallery-empty{
+    grid-column: 1 / -1;
+}
+
+.gallery a, .gallery img{
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.gallery a:hover, .gallery a:focus-visible{
+    outline: 3px solid var(--linkc);
+}
+
+.gallery img{
+    aspect-ratio: 1;
+    object-fit: cover;
+    background-color: var(--beige);
+}
+
+.viewer{
+    margin: auto;
+    max-width: 96vw;
+    max-height: 96vh;
+    max-height: 96dvh;
+    padding: 14px;
+    border: 0;
+    border-radius: 12px;
+    background-color: var(--bgc);
+    color: var(--textc);
+    text-align: center;
+}
+
+.viewer::backdrop{
+    background-color: rgb(55 42 35 / 0.9);
+}
+
+.viewer img{
+    display: block;
+    max-width: 100%;
+    max-height: 74vh;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+.viewer p{
+    margin: 12px 0;
+}
+
+.viewer div{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}

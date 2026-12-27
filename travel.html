@@ -1,0 +1,75 @@
+---
+layout: default
+title: Travel
+description: Photos from places I have been.
+---
+<h1>Travel</h1>
+<div class="text">
+    <p>Photos from places I've been.</p>
+    {% unless site.data.travel.size > 0 %}<p>The first photos are on their way.</p>{% endunless %}
+</div>
+{% for trip in site.data.travel %}
+{% assign folder = '/images/travel/' | append: trip.folder | append: '/' %}
+{% assign photos = site.static_files | where_exp: "file", "file.path contains folder" | sort: "path" %}
+<section class="trip" aria-labelledby="{{ trip.folder }}">
+    <h2 id="{{ trip.folder }}">{{ trip.place | escape }}</h2>
+    {% if trip.when %}<p class="entry-info">{{ trip.when | escape }}</p>{% endif %}
+    {% if trip.text %}<p class="trip-text">{{ trip.text | escape }}</p>{% endif %}
+    <ul class="gallery">
+    {% for photo in photos %}
+        {% assign caption = trip.captions[photo.name] %}
+        {% assign alt = trip.place | prepend: 'Photo from ' %}
+        <li><a href="{{ photo.path | uri_escape }}" data-place="{{ trip.place | escape }}" data-caption="{{ caption | escape }}"><img src="{{ photo.path | uri_escape }}" alt="{{ caption | default: alt | escape }}" loading="lazy"></a></li>
+    {% else %}
+        <li class="gallery-empty">Photos coming soon.</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endfor %}
+
+<dialog id="viewer" class="viewer" aria-label="Photo viewer">
+    <img alt="">
+    <p aria-live="polite"></p>
+    <div>
+        <button class="button" type="button" data-step="-1">← Previous</button>
+        <button class="button" type="button" data-step="1">Next →</button>
+        <button class="button" type="button" data-close>Close</button>
+    </div>
+</dialog>
+<script>
+    // Without JavaScript the links simply open the photo
+    const photos = [...document.querySelectorAll('.gallery a')];
+    const viewer = document.getElementById('viewer');
+    const viewerImage = viewer.querySelector('img');
+    let current = 0;
+
+    function show(index) {
+        current = (index + photos.length) % photos.length;
+        const { place, caption } = photos[current].dataset;
+        viewerImage.src = photos[current].href;
+        viewerImage.alt = photos[current].querySelector('img').alt;
+        viewer.querySelector('p').textContent = caption ? `${caption} – ${place}` : place;
+    }
+
+    photos.forEach((photo, index) => photo.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        show(index);
+        viewer.showModal();
+    }));
+
+    viewer.addEventListener('click', event => {
+        if (event.target.dataset.step) show(current + Number(event.target.dataset.step));
+        else if (event.target === viewer || 'close' in event.target.dataset) viewer.close();
+    });
+
+    viewer.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+    });
+
+    viewer.addEventListener('close', () => {
+        viewerImage.removeAttribute('src');
+        photos[current].focus();
+    });
+</script>
