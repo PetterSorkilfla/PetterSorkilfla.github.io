@@ -1,42 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Petter Sørkilflå</title>
-    <link rel="stylesheet" href="style.css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head>
-<body>
-    <div class="repper">
-        <header>
-            <div  class="home">
-                <a href="/" >Ω</a>
-            </div>
-            <div class="linkpad">
-                <a href="about.html">About</a>
-                <a href="CV.html">CV</a>
-                <a href="more.html">More</a>
-            </div>
-        </header>
-
-        <main>
-
-            <h1>Welcome to my website!</h1>
-            <div class="text">
-                <p>This is the personal website of me: Petter Sørkilflå. It serves as a place for me to introduce myself and post my interests.</p>
-                <p>Whether you're here to explore my professional experience, dive into my book collection, or browse through the various projects I've worked on. I hope you find what you are looking for!</p>
-            </div>
-            <div class="profilepic">
-                <img src="linkedinpic.jpeg" alt="LinkedIn pic">
-            </div>
-        </main>
-
-        <footer>
-            <a href="https://www.linkedin.com/in/psorkilfla" target="_blank" aria-label="LinkedIn">
-                <i class="fab fa-linkedin"></i>
-            </a>
-        </footer>
+---
+layout: default
+---
+<div class="intro">
+    <div>
+        <h1>Hi, I'm Petter!</h1>
+        <div class="text">
+            <p>This is where I save projects, books and experiences I want to remember, and share them with you.</p>
+            <p>I hope you find something you like!</p>
+        </div>
     </div>
-</body>
-</html>
+    <div class="profilepic">
+        <img src="/linkedinpic.jpeg" alt="Petter Sørkilflå" width="800" height="800">
+    </div>
+</div>
+<h2 class="year">Latest</h2>
+<ul class="timeline">
+{% for post in site.posts limit: 3 %}{% include entry-card.html post=post %}{% endfor %}
+</ul>
+<p class="see-all"><a href="/timeline.html">See the whole timeline →</a></p>
