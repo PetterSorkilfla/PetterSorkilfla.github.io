@@ -4,132 +4,189 @@
     "title": "How to Lie with Statistics",
     "author": "Darrell Huff",
     "rating": 5.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2024-07-02",
+    "goodreadsRating": 3.83,
+    "cover": "covers/51291.jpg"
   },
   {
     "id": "4069",
     "title": "Man's Search for Meaning",
     "author": "Viktor E. Frankl",
     "rating": 5.0,
-    "comment": ""
+    "comment": "",
+    "finished": "",
+    "goodreadsRating": 4.36,
+    "cover": "covers/4069.jpg"
   },
   {
     "id": "1168191",
     "title": "Meditations",
     "author": "Marcus Aurelius",
     "rating": 5.0,
-    "comment": ""
+    "comment": "",
+    "finished": "",
+    "goodreadsRating": 4.27,
+    "cover": "covers/1168191.jpg"
   },
   {
     "id": "123857637",
     "title": "Never Split the Difference: Negotiating as if Your Life Depended on It",
     "author": "Chris Voss",
     "rating": 5.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2024-07-06",
+    "goodreadsRating": 4.33,
+    "cover": "covers/123857637.jpg"
   },
   {
     "id": "54898389",
     "title": "The Almanack of Naval Ravikant: A Guide to Wealth and Happiness",
     "author": "Eric Jorgenson",
     "rating": 5.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2024-06-26",
+    "goodreadsRating": 4.37,
+    "cover": "covers/54898389.jpg"
   },
   {
     "id": "21413662",
     "title": "What If?: Serious Scientific Answers to Absurd Hypothetical Questions",
     "author": "Randall Munroe",
     "rating": 5.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2024-06-25",
+    "goodreadsRating": 4.13,
+    "cover": "covers/21413662.jpg"
   },
   {
     "id": "60190659",
     "title": "What If? 2: Additional Serious Scientific Answers to Absurd Hypothetical Questions (What If?, #2)",
     "author": "Randall Munroe",
     "rating": 4.5,
-    "comment": ""
+    "comment": "",
+    "finished": "2026-12-27",
+    "goodreadsRating": 4.36,
+    "cover": "covers/60190659.jpg"
   },
   {
     "id": "6043781",
     "title": "Blood of Elves (The Witcher, #1)",
     "author": "Andrzej Sapkowski",
     "rating": 4.0,
-    "comment": ""
+    "comment": "",
+    "finished": "",
+    "goodreadsRating": 4.1,
+    "cover": "covers/6043781.jpg"
   },
   {
     "id": "11786536",
     "title": "How to Win Friends and Influence People",
     "author": "Dale Carnegie",
     "rating": 4.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2024-01-21",
+    "goodreadsRating": 4.21,
+    "cover": "covers/11786536.jpg"
   },
   {
     "id": "97411",
     "title": "Letters from a Stoic",
     "author": "Seneca",
     "rating": 4.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2025-02-28",
+    "goodreadsRating": 4.31,
+    "cover": "covers/97411.jpg"
   },
   {
     "id": "10534",
     "title": "The Art of War",
     "author": "Sun Tzu",
     "rating": 4.0,
-    "comment": ""
+    "comment": "",
+    "finished": "",
+    "goodreadsRating": 3.94,
+    "cover": "covers/10534.jpg"
   },
   {
     "id": "56990749",
     "title": "The Book of Five Rings: Gilded Pocket Edition (Arcturus Ornate Classics)",
     "author": "Miyamoto Musashi",
     "rating": 4.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2024-07-12",
+    "goodreadsRating": 3.93,
+    "cover": "covers/56990749.jpg"
   },
   {
     "id": "18224060",
     "title": "The Concise 48 Laws of Power",
     "author": "Robert Greene",
     "rating": 4.0,
-    "comment": ""
+    "comment": "",
+    "finished": "",
+    "goodreadsRating": 4.05,
+    "cover": "covers/18224060.jpg"
   },
   {
     "id": "41881472",
     "title": "The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness",
     "author": "Morgan Housel",
     "rating": 4.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2026-12-27",
+    "goodreadsRating": 4.26,
+    "cover": "covers/41881472.jpg"
   },
   {
     "id": "30257963",
     "title": "12 Rules for Life: An Antidote to Chaos",
     "author": "Jordan B. Peterson",
     "rating": 3.0,
-    "comment": ""
+    "comment": "",
+    "finished": "",
+    "goodreadsRating": 3.9,
+    "cover": "covers/30257963.jpg"
   },
   {
     "id": "40121378",
     "title": "Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones",
     "author": "James Clear",
     "rating": 3.0,
-    "comment": ""
+    "comment": "",
+    "finished": "",
+    "goodreadsRating": 4.3,
+    "cover": "covers/40121378.jpg"
   },
   {
     "id": "67896",
     "title": "Tao Te Ching",
     "author": "Lao Tzu",
     "rating": 3.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2025-02-10",
+    "goodreadsRating": 4.28,
+    "cover": "covers/67896.jpg"
   },
   {
     "id": "22463",
     "title": "The Origin of Species",
     "author": "Charles Darwin",
     "rating": 3.0,
-    "comment": ""
+    "comment": "",
+    "finished": "2024-12-19",
+    "goodreadsRating": 4.01,
+    "cover": "covers/22463.jpg"
   },
   {
     "id": "43852758",
     "title": "How To: Absurd Scientific Advice for Common Real-World Problems",
     "author": "Randall Munroe",
     "rating": 0.0,
-    "comment": ""
+    "comment": "",
+    "finished": "",
+    "goodreadsRating": 4.17,
+    "cover": "covers/43852758.jpg"
   }
 ]
