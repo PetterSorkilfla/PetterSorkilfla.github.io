@@ -60,12 +60,22 @@
     "cover": "covers/21413662.jpg"
   },
   {
+    "id": "43852758",
+    "title": "How To: Absurd Scientific Advice for Common Real-World Problems",
+    "author": "Randall Munroe",
+    "rating": 4.5,
+    "comment": "",
+    "finished": "",
+    "goodreadsRating": 4.17,
+    "cover": "covers/43852758.jpg"
+  },
+  {
     "id": "60190659",
     "title": "What If? 2: Additional Serious Scientific Answers to Absurd Hypothetical Questions (What If?, #2)",
     "author": "Randall Munroe",
     "rating": 4.5,
     "comment": "",
-    "finished": "2026-12-27",
+    "finished": "2026-06",
     "goodreadsRating": 4.36,
     "cover": "covers/60190659.jpg"
   },
@@ -135,7 +145,7 @@
     "author": "Morgan Housel",
     "rating": 4.0,
     "comment": "",
-    "finished": "2026-12-27",
+    "finished": "2026-08",
     "goodreadsRating": 4.26,
     "cover": "covers/41881472.jpg"
   },
@@ -178,15 +188,5 @@
     "finished": "2024-12-19",
     "goodreadsRating": 4.01,
     "cover": "covers/22463.jpg"
-  },
-  {
-    "id": "43852758",
-    "title": "How To: Absurd Scientific Advice for Common Real-World Problems",
-    "author": "Randall Munroe",
-    "rating": 0.0,
-    "comment": "",
-    "finished": "",
-    "goodreadsRating": 4.17,
-    "cover": "covers/43852758.jpg"
   }
 ]

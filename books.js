@@ -45,8 +45,10 @@ function gridItem(book) {
 
 function finishedDate(date) {
     if (!date) return "Date not recorded";
-    return new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", {
-        day: "numeric", month: "long", year: "numeric",
+    // "2026-06" means only the month is known
+    const [year, month, day] = date.split("-").map(Number);
+    return new Date(year, month - 1, day || 1).toLocaleDateString("en-GB", {
+        day: day ? "numeric" : undefined, month: "long", year: "numeric",
     });
 }
 

@@ -2,7 +2,8 @@
 
 Usage: python3 tools/import_goodreads.py path/to/goodreads_library_export.csv
 
-Adds books on the "read" shelf and refreshes ratings and finish dates. Average
+Adds books on the "read" shelf, refreshes ratings and fills in missing finish
+dates (YYYY-MM-DD, or YYYY-MM when only the month is known). Average
 ratings and covers are looked up on goodreads.com, because the export has
 neither. Comments already in books.json are never overwritten, and no book is
 ever removed. Don't commit the export itself: it can contain private notes.
@@ -92,9 +93,9 @@ def main(export):
                 books.append(book)
                 by_id[book["id"]] = book
                 added += 1
-            book["rating"] = float(row["My Rating"] or 0)
-            # A date filled in by hand survives if Goodreads has none
-            book["finished"] = row["Date Read"].replace("/", "-") or book.get("finished", "")
+            # Ratings and dates set by hand survive a later import
+            book["rating"] = float(row["My Rating"] or 0) or book["rating"]
+            book["finished"] = book.get("finished") or row["Date Read"].replace("/", "-")
             if not book.get("comment"):
                 book["comment"] = review_text(row["My Review"])
             lookups.append((book, re.sub(r"[^0-9]", "", row["ISBN13"])))
