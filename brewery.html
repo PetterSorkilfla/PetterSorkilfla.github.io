@@ -3,9 +3,9 @@ layout: default
 title: Brewery
 description: Brews and recipes worth keeping.
 ---
-<h1>Brewery</h1>
+<h1>Brewery <span aria-hidden="true">🍺</span></h1>
 <div class="text">
-    <p>Brews and recipes worth keeping. The recipes are in Norwegian.</p>
+    <p>Brews and recipes worth keeping. The recipes are in Norwegian. <span aria-hidden="true">🍻</span></p>
     <p><a href="/beer-calculator.html">Work out the alcohol from OG and FG →</a></p>
     <label class="brew-sort" hidden>Sort by
         <select id="brew-sort">
@@ -22,7 +22,7 @@ description: Brews and recipes worth keeping.
         <div>
             <h2>{{ brew.title }} <span class="brew-code">{{ brew.code }}</span></h2>
             <p>{{ brew.style }}{% if brew.style and brew.abv %} · {% endif %}{{ brew.abv }}{% if brew.date_text %}<br>{{ brew.date_text }}{% endif %}</p>
-            {% if brew.rating %}<span>{{ brew.rating }}</span>{% endif %}
+            {% if brew.rating %}<span><span aria-hidden="true">🍺</span> {{ brew.rating }}</span>{% endif %}
         </div>
     </a>
     {% endfor %}

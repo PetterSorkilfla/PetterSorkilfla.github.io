@@ -4,7 +4,7 @@ title: Beer calculator
 description: Type in OG and FG and see how strong the beer is.
 ---
 <p class="back"><a href="/brewery.html">← Brewery</a></p>
-<h1>Beer calculator</h1>
+<h1>Beer calculator <span aria-hidden="true">🍺</span></h1>
 <div class="text">
     <p>How strong is the beer? Type in the gravity before and after fermentation.</p>
     <form id="calculator" class="calculator">
@@ -15,12 +15,12 @@ description: Type in OG and FG and see how strong the beer is.
             <input id="fg" inputmode="decimal" autocomplete="off" placeholder="1.010">
         </label>
         <output id="result" for="og fg">
-            <strong id="abv">– %</strong>
+            <strong><span aria-hidden="true">🍺</span> <span id="abv">– %</span> <span aria-hidden="true">🍺</span></strong>
             <span id="note">Fill in both numbers</span>
         </output>
     </form>
     <noscript>The calculator needs JavaScript.</noscript>
-    <h2>How it works</h2>
+    <h2>How it works <span aria-hidden="true">🍻</span></h2>
     <p>Yeast turns sugar into alcohol, so the beer gets lighter as it ferments. The drop tells you how much alcohol was made:</p>
     <p><strong>ABV = (OG − FG) × 131.25</strong></p>
     <p>This is a common estimate for home brewing. It gets less accurate for very strong beers. After fermentation has started, a refractometer reading must be corrected first, because alcohol disturbs it.</p>
