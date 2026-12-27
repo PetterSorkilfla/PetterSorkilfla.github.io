@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching a robot arm with SAC – Petter Sørkilflå</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="repper">
+        <header>
+            <div  class="home">
+                <a href="/" >Ω</a>
+            </div>
+            <div class="linkpad">
+                <a href="about.html">About</a>
+                <a href="CV.html">CV</a>
+                <a href="more.html">More</a>
+            </div>
+        </header>
+
+        <main class="article">
+            <p class="back"><a href="projects.html">← Projects</a></p>
+            <h1>Teaching a robot arm to pick up a marker</h1>
+            <div class="text">
+                <p>Can a robot arm get better at a task by practising on its own? In this project we taught a Lite6 robot arm to pick up a marker from a table and put it in a box. It first learned by copying us, and then kept learning by trial and error with an algorithm called <strong>Soft Actor-Critic (SAC)</strong>.</p>
+                <p>This was a team project. This page is about the SAC part. Last updated December 2026.</p>
+            </div>
+            <figure class="hero"><img src="images/lite6-sac/stuck-4.jpg" alt="The white Lite6 arm with its gripper open next to a red marker, with the red box behind" width="1056" height="756"><figcaption>The Lite6 arm, the marker and the red box it should end up in.</figcaption></figure>
+
+            <ul class="facts">
+                <li><strong>75</strong> demonstrations to copy</li>
+                <li><strong>101</strong> training attempts on the real robot</li>
+                <li><strong>33% → 53%</strong> success in a small test, before and after SAC</li>
+            </ul>
+
+            <div class="text">
+                <h2>How it works</h2>
+                <p>The robot sees the table through three cameras, and it knows its own joint angles and whether the gripper is open.</p>
+                <div class="photos three">
+                    <figure><img src="images/lite6-sac/camera-top.jpg" alt="View from above of the arm over the red marker" width="512" height="512" loading="lazy"><figcaption>Top camera</figcaption></figure>
+                    <figure><img src="images/lite6-sac/camera-front.jpg" alt="View from the front of the arm gripping the red marker" width="512" height="512" loading="lazy"><figcaption>Front camera</figcaption></figure>
+                    <figure><img src="images/lite6-sac/camera-wrist.jpg" alt="Close-up of the red marker seen from the wrist of the arm" width="512" height="512" loading="lazy"><figcaption>Wrist camera</figcaption></figure>
+                </div>
+                <p>Two models share the job:</p>
+                <ol class="steps">
+                    <li><strong>ACT copies us.</strong> This is the behaviour cloning (BC) model. It learned from our 75 demonstrations and proposes the whole motion, 30 commands per second. After that it is frozen, so it never forgets what it learned.</li>
+                    <li><strong>SAC corrects it.</strong> Five times per second, SAC adds a small nudge of at most 2° per joint. This is the part that keeps learning on the robot.</li>
+                </ol>
+                <p>The robot follows the sum of the two, inside safety limits.</p>
+
+                <h2>Why copying is not enough</h2>
+                <p>On difficult spots, ACT alone sees the marker and gets close, but doesn't line up with it. It then hovers with the gripper open until the 30 seconds run out. A near miss like this is what a small correction is meant to fix.</p>
+                <div class="photos two">
+                    <figure><img src="images/lite6-sac/stuck-1.jpg" alt="Open gripper moving towards the marker" width="1056" height="756" loading="lazy"><figcaption><strong>3.5 s:</strong> moves towards the marker</figcaption></figure>
+                    <figure><img src="images/lite6-sac/stuck-2.jpg" alt="Open gripper close to one end of the marker" width="1056" height="756" loading="lazy"><figcaption><strong>6.5 s:</strong> close, but not lined up</figcaption></figure>
+                    <figure><img src="images/lite6-sac/stuck-3.jpg" alt="Open gripper beside the marker" width="1056" height="756" loading="lazy"><figcaption><strong>12 s:</strong> hovers beside it</figcaption></figure>
+                    <figure><img src="images/lite6-sac/stuck-4.jpg" alt="Gripper still open beside the marker" width="1056" height="756" loading="lazy"><figcaption><strong>25 s:</strong> still open, never grasps</figcaption></figure>
+                </div>
+
+                <h2>Training on the real robot</h2>
+                <p>We placed the marker, the robot tried, and we pressed success or fail. SAC then learned from every attempt so far before the next one. The final version trained for 101 attempts in about 40 minutes.</p>
+                <p>A success gave +10 points. Small penalties for slow, large or jerky corrections pushed it to be quick and gentle.</p>
+
+                <h2>What went wrong along the way</h2>
+                <h3>It always reached for the same spot</h3>
+                <p>Our first version came from an earlier project and expected demonstrations that started in a different pose. It rejected all 75 of ours without us noticing, so it always aimed for the middle. More training could never have fixed that. We rebuilt it around ACT, which finds the marker by itself.</p>
+                <h3>The arm moved wildly</h3>
+                <p>SAC started by watching 10 attempts where every correction was zero. It had never seen a large correction fail, so it guessed that large ones were good. We made the corrections smaller, limited how fast they could change, and let SAC see some small ones before it started learning. The largest jump in 0.2 seconds fell from 9.4° to 1.0°.</p>
+
+                <h2>Results on the robot</h2>
+                <p>Share of test attempts where the marker ended up in the box:</p>
+                <div class="chart">
+                    <div class="chart-row"><span>ACT alone</span><div class="track"><div class="bar light" style="width:33.3%"></div></div><strong>33% (5 of 15)</strong></div>
+                    <div class="chart-row"><span>ACT + SAC</span><div class="track"><div class="bar " style="width:53.3%"></div></div><strong>53% (8 of 15)</strong></div>
+                </div>
+                <p><strong>Promising, but not proven.</strong> With only 15 attempts each, two equally good models would show a gap this big almost half the time (Fisher's exact test, p = 0.46). The marker positions also varied between attempts. SAC did not make the arm faster or smoother.</p>
+                <p>The success rate didn't climb during training either:</p>
+                <div class="chart">
+                    <div class="chart-row"><span>Attempts 1–20</span><div class="track"><div class="bar " style="width:20%"></div></div><strong>20%</strong></div>
+                    <div class="chart-row"><span>21–40</span><div class="track"><div class="bar " style="width:25%"></div></div><strong>25%</strong></div>
+                    <div class="chart-row"><span>41–60</span><div class="track"><div class="bar " style="width:25%"></div></div><strong>25%</strong></div>
+                    <div class="chart-row"><span>61–80</span><div class="track"><div class="bar " style="width:25%"></div></div><strong>25%</strong></div>
+                    <div class="chart-row"><span>81–100</span><div class="track"><div class="bar " style="width:20%"></div></div><strong>20%</strong></div>
+                </div>
+                <p>In 67 of the 77 failed training attempts, the robot closed the gripper but still didn't deliver the marker. That points to the grasp as the hard part, not finding the marker.</p>
+
+                <h2>Can SAC learn it with no demonstrations?</h2>
+                <p>We also trained a SAC model from nothing. It never saw our demonstrations and controls the whole motion and the gripper itself. That takes far too many attempts for a real robot, so it practised in simulation.</p>
+                <p>At first it picked up the marker and just held it above the box, because waiting was free and dropping it in the wrong place was punished. Once waiting cost a little, it learned to let go. This is how often it succeeded in simulation with small camera errors:</p>
+                <div class="chart">
+                    <div class="chart-row"><span>2,300 attempts</span><div class="track"><div class="bar " style="width:0%"></div></div><strong>0%</strong></div>
+                    <div class="chart-row"><span>5,400</span><div class="track"><div class="bar " style="width:71%"></div></div><strong>71%</strong></div>
+                    <div class="chart-row"><span>9,100</span><div class="track"><div class="bar " style="width:79%"></div></div><strong>79%</strong></div>
+                    <div class="chart-row"><span>17,100</span><div class="track"><div class="bar " style="width:87%"></div></div><strong>87%</strong></div>
+                    <div class="chart-row"><span>30,100</span><div class="track"><div class="bar " style="width:91%"></div></div><strong>91%</strong></div>
+                    <div class="chart-row"><span>39,000</span><div class="track"><div class="bar " style="width:94%"></div></div><strong>94%</strong></div>
+                </div>
+                <p>After about 108,000 attempts, the finished model succeeded <strong>78%</strong> of the time with realistic camera errors, and 99% with small ones. What is left is mostly aim: it nearly always works when the aim is 4 mm off, and nearly always fails at 10 mm.</p>
+                <p>This model has not been tested on the real robot yet. The simulation simplifies the grasp and gives the model the marker's position directly, so these numbers can't be compared with the robot results above.</p>
+
+                <h2>What's next</h2>
+                <ul class="steps">
+                    <li><strong>A fairer test:</strong> the same marked spots for every model, and many more attempts.</li>
+                    <li><strong>Let SAC time the gripper:</strong> today only ACT decides when to close it, and the grasp is where most attempts fail.</li>
+                    <li><strong>Better feedback:</strong> use the cameras to tell SAC how close it was, not only success or fail.</li>
+                    <li><strong>Pure SAC on the real arm:</strong> see how much of the simulated success carries over.</li>
+                    <li><strong>More demonstrations</strong> of the spots where ACT fails.</li>
+                </ul>
+                <p>What I take away from it: copying gives the robot the skill, and SAC lets it keep learning, but it needs more attempts than we had.</p>
+            </div>
+        </main>
+
+        <footer>
+            <a href="https://www.linkedin.com/in/psorkilfla" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        </footer>
+    </div>
+</body>
+</html>
