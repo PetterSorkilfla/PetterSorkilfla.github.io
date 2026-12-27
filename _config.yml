@@ -1,9 +1,8 @@
 title: Petter Sørkilflå
-description: Projects, books and experiences I want to remember and share.
+description: Projects, books and other things I like.
 url: https://pettersorkilfla.github.io
 lang: en
 timezone: Europe/Oslo
-permalink: /timeline/:year/:title:output_ext
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]
 defaults:
   - scope: {path: "", type: posts}

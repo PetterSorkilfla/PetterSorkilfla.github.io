@@ -5,7 +5,7 @@ layout: default
     <div>
         <h1>Hi, I'm Petter!</h1>
         <div class="text">
-            <p>This is where I save projects, books and experiences I want to remember, and share them with you.</p>
+            <p>This is where I share my projects, the books I read and other things I like.</p>
             <p>I hope you find something you like!</p>
         </div>
     </div>
@@ -13,8 +13,24 @@ layout: default
         <img src="/linkedinpic.jpeg" alt="Petter Sørkilflå" width="800" height="800">
     </div>
 </div>
-<h2 class="year">Latest</h2>
-<ul class="timeline">
-{% for post in site.posts limit: 3 %}{% include entry-card.html post=post %}{% endfor %}
-</ul>
-<p class="see-all"><a href="/timeline.html">See the whole timeline →</a></p>
+<div class="cards">
+    <a class="project-card" href="/lite6-sac.html">
+        <img src="/images/lite6-sac/stuck-4.jpg" alt="Robot arm reaching for a red marker" width="1056" height="756">
+        <div>
+            <h2>Teaching a robot arm to pick up a marker</h2>
+            <p>How it learned, what went wrong and the results.</p>
+            <span>See the project →</span>
+        </div>
+    </a>
+    <a class="project-card" href="/books.html">
+        <div class="cover-row">
+            <img src="/covers/51291.jpg" alt="How to Lie with Statistics">
+            <img src="/covers/4069.jpg" alt="Man's Search for Meaning">
+        </div>
+        <div>
+            <h2>Books I've read</h2>
+            <p>My bookshelf, with a rating for each book.</p>
+            <span>See the books →</span>
+        </div>
+    </a>
+</div>

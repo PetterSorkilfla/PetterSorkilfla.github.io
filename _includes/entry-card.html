@@ -1,8 +1,0 @@
-<li class="entry">
-    {% if include.post.image %}<img src="{{ include.post.image }}" alt="{{ include.post.image_alt | escape }}" loading="lazy">{% endif %}
-    <div>
-        <p class="entry-info"><time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%-d %B %Y' }}</time>{% for tag in include.post.tags %} <span class="tag">{{ tag }}</span>{% endfor %}</p>
-        <h3><a class="entry-link" href="{{ include.post.url }}">{{ include.post.title }}</a></h3>
-        {{ include.post.excerpt }}
-    </div>
-</li>
