@@ -1,0 +1,55 @@
+---
+layout: default
+title: Brewery
+description: Brews and recipes worth keeping.
+---
+<h1>Brewery <span aria-hidden="true">🍺</span></h1>
+<div class="text">
+    <p>Brews and recipes worth keeping. The recipes are in Norwegian. <span aria-hidden="true">🍻</span></p>
+    <p><a href="/beer-calculator.html">Work out the alcohol from OG and FG →</a></p>
+    <label class="brew-sort" hidden>Sort by
+        <select id="brew-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="best">Highest rating</option>
+            <option value="worst">Lowest rating</option>
+        </select>
+    </label>
+    {% assign brews = site.brews | sort: "order" | reverse %}
+    {% for brew in brews %}
+    <a class="project-card brew-card" lang="nb" href="{{ brew.url }}" data-order="{{ brew.order }}"{% if brew.rating %} data-rating="{{ brew.rating | split: "/" | first }}"{% endif %}>
+        {% if brew.image %}<img src="{{ brew.image }}" alt="" loading="lazy">{% endif %}
+        <div>
+            <h2>{{ brew.title }} <span class="brew-code">{{ brew.code }}</span></h2>
+            <p>{{ brew.style }}{% if brew.style and brew.abv %} · {% endif %}{{ brew.abv }}{% if brew.date_text %}<br>{{ brew.date_text }}{% endif %}</p>
+            {% if brew.rating %}<span><span aria-hidden="true">🍺</span> {{ brew.rating }}</span>{% endif %}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+
+<script>
+    const select = document.getElementById('brew-sort');
+    const cards = [...document.querySelectorAll('.brew-card')];
+    const list = cards[0].parentElement;
+
+    function compare(a, b) {
+        const newest = b.dataset.order - a.dataset.order;
+        if (select.value === 'newest') return newest;
+        if (select.value === 'oldest') return -newest;
+        // Brews without a rating go last, whichever way the ratings are sorted
+        const missing = !a.dataset.rating - !b.dataset.rating;
+        if (missing || !a.dataset.rating) return missing || newest;
+        const best = b.dataset.rating - a.dataset.rating;
+        return (select.value === 'best' ? best : -best) || newest;
+    }
+
+    function sortBrews() {
+        list.append(...cards.sort(compare));
+    }
+
+    select.addEventListener('change', sortBrews);
+    // Going back to the page can bring back an earlier choice after the script has run
+    window.addEventListener('pageshow', sortBrews);
+    select.parentElement.hidden = false;
+</script>

@@ -4,6 +4,32 @@ Live at https://pettersorkilfla.github.io. GitHub Pages builds it with Jekyll wh
 
 The whole site is public, so don't put anything private here.
 
+## Add a brew to the brewery
+
+Add a file in `_brews/`, for example `xx1-turbulent-gull.md`, and put the logo in `images/brews/`. Only `title`, `code` and `order` are required; leave out what you don't know. Use titles in `brewers`, not names. `order` sorts the brewery page by date, so newer brews need a higher number. Start `rating` with the number, like `7.5/10`, so the page can sort by it.
+
+```markdown
+---
+title: Turbulent Gull
+code: XX1
+order: 1
+image: /images/brews/xx1.jpg
+image_alt: What the logo shows
+style: Golden Ale
+date_text: Sent i november 2022 en gang
+rating: 9/10
+abv: 4%
+og: "1.040"
+fg: "1.005"
+volume: 50 L
+price: ish 800 kr
+recipe: Surfer Golden Ale (pakke)
+brewers: Øl-kaiser
+---
+## Kommentar
+...
+```
+
 ## Change the menu
 
 The menu is in `_includes/nav.html`, and the shared page frame is in `_layouts/default.html`.
