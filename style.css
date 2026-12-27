@@ -218,6 +218,103 @@ footer{
     gap: 25px;
 }
 
+.books{
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 28px 20px;
+    margin-bottom: 2rem;
+}
+
+.books a{
+    display: block;
+    color: var(--textc);
+    font-style: normal;
+    font-weight: normal;
+    text-align: center;
+}
+
+.books h2{
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+.cover{
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+div.cover{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+    background-color: var(--buttonc);
+    border: 1px solid var(--textc);
+}
+
+.stars.rated{
+    font-size: 1.3rem;
+    color: transparent;
+    background: linear-gradient(90deg, var(--textc) var(--filled), #B5D3C9 var(--filled));
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.book-back{
+    margin-bottom: 18px;
+}
+
+#book{
+    margin-bottom: 2rem;
+}
+
+.book-top{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.book-top .cover{
+    width: 200px;
+    object-position: top;
+}
+
+.book-top img.cover{
+    height: auto;
+    aspect-ratio: auto;
+    align-self: flex-start;
+}
+
+.book-info{
+    flex: 1 1 260px;
+}
+
+.book-info h1{
+    font-size: x-large;
+}
+
+.book-info dl{
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.book-info dt{
+    font-weight: bold;
+}
+
+.review{
+    margin-top: 8px;
+    white-space: pre-line;
+}
+
 /* Projects */
 .project-card{
     display: flex;
