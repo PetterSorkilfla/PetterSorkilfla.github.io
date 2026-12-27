@@ -1,15 +1,14 @@
-/* :root{
-    --bgc: #A3C4BC;
-    --textc: #2B3D33;
-    --linkc: #317B22;
-    --buttonc: aliceblue;
-} */
-
 :root {
-    --bgc: #E0F7EF; 
-    --textc: #0B3D30; 
-    --linkc: #006B5E; 
-    --buttonc: #F0FFF4;
+    --cocoa: #372A23;
+    --olive: #6A7E59;
+    --sage: #BBC9AE;
+    --beige: #D4C4B0;
+    --offwhite: #F7F7F0;
+
+    --bgc: var(--offwhite);
+    --textc: var(--cocoa);
+    --linkc: var(--olive);
+    --buttonc: var(--sage);
 }
 
 *{
@@ -42,20 +41,34 @@ main{
     padding-bottom: 3rem;
 }
 
+/* Olive is a little too light for small text, so links are cocoa with an olive line */
 a{
-    color: var(--linkc);
+    color: var(--textc);
     font-weight: bold;
-    font-style: italic;
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: var(--linkc);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
 }
 
 a:hover {
-    text-decoration: underline;
+    text-decoration-thickness: 4px;
 }
 
-.other{
-    text-decoration: underline;
-    color: var(--linkc);
+header a, footer a{
+    color: var(--offwhite);
+    text-decoration-color: transparent;
+}
+
+header a:hover, header .other{
+    text-decoration-color: var(--sage);
+}
+
+/* The coloured bars stretch past the text column to the screen edges */
+header, footer{
+    background-color: var(--cocoa);
+    box-shadow: 0 0 0 100vmax var(--cocoa);
+    clip-path: inset(0 -100vmax);
 }
 
 .linkpad{
@@ -66,7 +79,8 @@ a:hover {
 }
 
 header{
-    min-height: 80px;
+    margin-bottom: 2.5rem;
+    min-height: 72px;
     gap: 1rem;
     display: flex;
     justify-content: space-between;
@@ -75,7 +89,6 @@ header{
 }
 
 .home a{
-    color:var(--textc);
     font-size: larger;
     font-style: italic;
     font-weight: bold;
@@ -97,8 +110,8 @@ h1{
 }
 
 footer{
-    border-top: 1px solid var(--textc);
-    padding:10px;
+    padding: 16px 0;
+    font-size: 1.4rem;
 }
 
 .profilepic img{
@@ -106,6 +119,7 @@ footer{
     width: 180px;
     height: auto;
     border-radius: 50%;
+    border: 6px solid var(--sage);
 }
 
 .profilepic{
@@ -165,8 +179,7 @@ footer{
     margin-left: 6px;
     padding: 2px 8px;
     border-radius: 99px;
-    background-color: var(--bgc);
-    border: 1px solid var(--linkc);
+    background-color: var(--beige);
 }
 
 .see-all{
@@ -178,15 +191,16 @@ footer{
     padding: 10px 16px;
     border: 0;
     border-radius: 8px;
-    background-color: var(--linkc);
-    color: var(--buttonc);
+    background-color: var(--cocoa);
+    color: var(--offwhite);
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
 }
 
 .button:hover{
-    background-color: var(--textc);
+    background-color: var(--sage);
+    color: var(--cocoa);
 }
 
 @media (max-width: 560px){
@@ -260,7 +274,7 @@ div.cover{
 .stars.rated{
     font-size: 1.3rem;
     color: transparent;
-    background: linear-gradient(90deg, var(--textc) var(--filled), #B5D3C9 var(--filled));
+    background: linear-gradient(90deg, var(--olive) var(--filled), var(--beige) var(--filled));
     -webkit-background-clip: text;
     background-clip: text;
 }
@@ -328,8 +342,11 @@ div.cover{
     font-style: normal;
 }
 
-.project-card:hover{
+.project-card, .books a{
     text-decoration: none;
+}
+
+.project-card:hover{
     outline: 2px solid var(--linkc);
 }
 
@@ -394,7 +411,7 @@ div.cover{
 .facts li{
     padding: 14px;
     border-radius: 8px;
-    background-color: var(--buttonc);
+    background-color: var(--beige);
     font-size: 0.9rem;
     line-height: 1.4;
 }
@@ -430,7 +447,7 @@ div.cover{
     gap: 10px;
     padding: 16px;
     border-radius: 8px;
-    background-color: var(--buttonc);
+    background-color: var(--beige);
 }
 
 .chart-row{
@@ -453,7 +470,7 @@ div.cover{
 }
 
 .bar.light{
-    background-color: #5E9C8B;
+    background-color: var(--olive);
 }
 
 @media (max-width: 560px){
