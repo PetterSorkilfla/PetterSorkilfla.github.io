@@ -157,6 +157,57 @@ footer{
     color: var(--cocoa);
 }
 
+.calculator{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: var(--sage);
+}
+
+.calculator label{
+    font-weight: bold;
+}
+
+.calculator label span{
+    font-weight: normal;
+}
+
+.calculator input{
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 2px solid var(--olive);
+    border-radius: 8px;
+    background-color: var(--offwhite);
+    color: var(--cocoa);
+    font-size: 1.3rem;
+}
+
+.calculator output{
+    grid-column: 1 / -1;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: var(--cocoa);
+    color: var(--offwhite);
+    text-align: center;
+}
+
+.calculator output strong{
+    display: block;
+    font-size: 2.4rem;
+}
+
+.card-icon{
+    flex-shrink: 0;
+    width: 220px;
+    font-size: 5rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
 .cards{
     display: flex;
     flex-direction: column;
@@ -186,6 +237,14 @@ footer{
 
     .intro .profilepic{
         align-self: center;
+    }
+
+    .card-icon{
+        width: 100%;
+    }
+
+    .calculator label span{
+        display: block;
     }
 
     .project-card .cover-row{

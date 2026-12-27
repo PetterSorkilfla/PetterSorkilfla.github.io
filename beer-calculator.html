@@ -1,0 +1,59 @@
+---
+layout: default
+title: Beer calculator
+description: Type in OG and FG and see how strong the beer is.
+---
+<h1>Beer calculator</h1>
+<div class="text">
+    <p>How strong is the beer? Type in the gravity before and after fermentation.</p>
+    <form id="calculator" class="calculator">
+        <label>OG <span>before fermentation</span>
+            <input id="og" inputmode="decimal" autocomplete="off" placeholder="1.050">
+        </label>
+        <label>FG <span>after fermentation</span>
+            <input id="fg" inputmode="decimal" autocomplete="off" placeholder="1.010">
+        </label>
+        <output id="result" for="og fg">
+            <strong id="abv">– %</strong>
+            <span id="note">Fill in both numbers</span>
+        </output>
+    </form>
+    <noscript>The calculator needs JavaScript.</noscript>
+    <h2>How it works</h2>
+    <p>Yeast turns sugar into alcohol, so the beer gets lighter as it ferments. The drop tells you how much alcohol was made:</p>
+    <p><strong>ABV = (OG − FG) × 131.25</strong></p>
+    <p>This is a common estimate for home brewing. It gets less accurate for very strong beers. After fermentation has started, a refractometer reading must be corrected first, because alcohol disturbs it.</p>
+</div>
+<script>
+    const form = document.getElementById('calculator');
+    const [og, fg, abv, note] = ['og', 'fg', 'abv', 'note'].map((id) => document.getElementById(id));
+
+    // Accepts 1.050, 1,050 and 1050
+    function gravity(input) {
+        const text = input.value.trim().replace(',', '.');
+        if (!/^\d+(\.\d*)?$/.test(text)) return NaN;
+        const number = Number(text);
+        return number >= 900 ? number / 1000 : number;
+    }
+
+    function show(result, message) {
+        abv.textContent = result;
+        note.textContent = message;
+    }
+
+    function calculate() {
+        if (!og.value.trim() || !fg.value.trim()) return show('– %', 'Fill in both numbers');
+        const start = gravity(og);
+        const end = gravity(fg);
+        if (!(start > 1 && start < 1.2 && end > 0.98 && end < 1.2)) {
+            return show('– %', 'Use numbers like 1.050 and 1.010');
+        }
+        if (end > start) return show('– %', 'FG should be lower than OG. Did you swap them?');
+        const eaten = Math.round((start - end) / (start - 1) * 100);
+        show(`${((start - end) * 131.25).toFixed(1)} %`, `alcohol by volume. Apparent attenuation: ${eaten} %`);
+    }
+
+    form.addEventListener('input', calculate);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    calculate();
+</script>
