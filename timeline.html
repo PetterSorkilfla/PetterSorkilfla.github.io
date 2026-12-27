@@ -1,0 +1,25 @@
+---
+layout: default
+title: Timeline
+description: Experiences I want to remember, newest first.
+---
+<h1>Timeline</h1>
+<div class="text">
+    <p>Experiences I want to remember, newest first.</p>
+    <button id="random" class="button" type="button" hidden>Show me a random memory</button>
+</div>
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<h2 class="year">{{ year.name }}</h2>
+<ul class="timeline">
+{% for post in year.items %}{% include entry-card.html post=post %}{% endfor %}
+</ul>
+{% endfor %}
+<script>
+    const memories = document.querySelectorAll('.entry-link');
+    const randomButton = document.getElementById('random');
+    randomButton.hidden = memories.length < 2;
+    randomButton.addEventListener('click', () => {
+        location.href = memories[Math.floor(Math.random() * memories.length)].href;
+    });
+</script>
