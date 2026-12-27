@@ -1,24 +1,23 @@
 ---
 layout: default
-title: Bryggeriet
-description: Brygg og oppskrifter som er verdt å ta vare på.
-lang: nb
+title: Brewery
+description: Brews and recipes worth keeping.
 ---
-<h1>Bryggeriet</h1>
+<h1>Brewery</h1>
 <div class="text">
-    <p>Brygg og oppskrifter som er verdt å ta vare på.</p>
-    <p><a href="/beer-calculator.html">Regn ut alkoholprosenten fra OG og FG →</a></p>
-    <label class="brew-sort" hidden>Sorter etter
+    <p>Brews and recipes worth keeping. The recipes are in Norwegian.</p>
+    <p><a href="/beer-calculator.html">Work out the alcohol from OG and FG →</a></p>
+    <label class="brew-sort" hidden>Sort by
         <select id="brew-sort">
-            <option value="newest">Nyeste først</option>
-            <option value="oldest">Eldste først</option>
-            <option value="best">Høyeste rating</option>
-            <option value="worst">Laveste rating</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="best">Highest rating</option>
+            <option value="worst">Lowest rating</option>
         </select>
     </label>
     {% assign brews = site.brews | sort: "order" | reverse %}
     {% for brew in brews %}
-    <a class="project-card brew-card" href="{{ brew.url }}" data-order="{{ brew.order }}"{% if brew.rating %} data-rating="{{ brew.rating | split: "/" | first }}"{% endif %}>
+    <a class="project-card brew-card" lang="nb" href="{{ brew.url }}" data-order="{{ brew.order }}"{% if brew.rating %} data-rating="{{ brew.rating | split: "/" | first }}"{% endif %}>
         {% if brew.image %}<img src="{{ brew.image }}" alt="" loading="lazy">{% endif %}
         <div>
             <h2>{{ brew.title }} <span class="brew-code">{{ brew.code }}</span></h2>
