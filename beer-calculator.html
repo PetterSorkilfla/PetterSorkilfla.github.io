@@ -1,29 +1,30 @@
 ---
 layout: default
-title: Beer calculator
-description: Type in OG and FG and see how strong the beer is.
+title: Ølkalkulator
+description: Skriv inn OG og FG og se hvor sterkt ølet er.
+lang: nb
 ---
 <p class="back"><a href="/brewery.html">← Bryggeriet</a></p>
-<h1>Beer calculator</h1>
+<h1>Ølkalkulator</h1>
 <div class="text">
-    <p>How strong is the beer? Type in the gravity before and after fermentation.</p>
+    <p>Hvor sterkt er ølet? Skriv inn målingene fra før og etter gjæring.</p>
     <form id="calculator" class="calculator">
-        <label>OG <span>before fermentation</span>
+        <label>OG <span>før gjæring</span>
             <input id="og" inputmode="decimal" autocomplete="off" placeholder="1.050">
         </label>
-        <label>FG <span>after fermentation</span>
+        <label>FG <span>etter gjæring</span>
             <input id="fg" inputmode="decimal" autocomplete="off" placeholder="1.010">
         </label>
         <output id="result" for="og fg">
             <strong id="abv">– %</strong>
-            <span id="note">Fill in both numbers</span>
+            <span id="note">Fyll inn begge tallene</span>
         </output>
     </form>
-    <noscript>The calculator needs JavaScript.</noscript>
-    <h2>How it works</h2>
-    <p>Yeast turns sugar into alcohol, so the beer gets lighter as it ferments. The drop tells you how much alcohol was made:</p>
-    <p><strong>ABV = (OG − FG) × 131.25</strong></p>
-    <p>This is a common estimate for home brewing. It gets less accurate for very strong beers. After fermentation has started, a refractometer reading must be corrected first, because alcohol disturbs it.</p>
+    <noscript>Kalkulatoren trenger JavaScript.</noscript>
+    <h2>Slik virker det</h2>
+    <p>Gjæren gjør sukker om til alkohol, så ølet blir lettere mens det gjærer. Forskjellen viser hvor mye alkohol det har blitt:</p>
+    <p><strong>ABV = (OG − FG) × 131,25</strong></p>
+    <p>Dette er et vanlig anslag for hjemmebrygging. Det blir mindre nøyaktig for veldig sterkt øl. Måler du med refraktometer etter at gjæringen har startet, må tallet korrigeres først, fordi alkoholen forstyrrer målingen.</p>
 </div>
 <script>
     const form = document.getElementById('calculator');
@@ -43,15 +44,15 @@ description: Type in OG and FG and see how strong the beer is.
     }
 
     function calculate() {
-        if (!og.value.trim() || !fg.value.trim()) return show('– %', 'Fill in both numbers');
+        if (!og.value.trim() || !fg.value.trim()) return show('– %', 'Fyll inn begge tallene');
         const start = gravity(og);
         const end = gravity(fg);
         if (!(start > 1 && start < 1.2 && end > 0.98 && end < 1.2)) {
-            return show('– %', 'Use numbers like 1.050 and 1.010');
+            return show('– %', 'Bruk tall som 1.050 og 1.010');
         }
-        if (end > start) return show('– %', 'FG should be lower than OG. Did you swap them?');
+        if (end > start) return show('– %', 'FG skal være lavere enn OG. Har du byttet om?');
         const eaten = Math.round((start - end) / (start - 1) * 100);
-        show(`${((start - end) * 131.25).toFixed(1)} %`, `alcohol by volume. Apparent attenuation: ${eaten} %`);
+        show(`${((start - end) * 131.25).toFixed(1).replace('.', ',')} %`, `alkohol. Tilsynelatende utgjæring: ${eaten} %`);
     }
 
     form.addEventListener('input', calculate);
