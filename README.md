@@ -25,18 +25,19 @@ The whole site is public, so don't put anything private here.
 
 ## Add photos to the Travel page
 
-1. Put the photos in `images/travel/<folder>/`, for example `images/travel/lisbon/`. They are shown in file name order.
-2. Add the place to `_data/travel.yml`. There is an example in the file.
-3. Commit to `main`.
-
-Phone photos are large and often contain the exact position where they were taken, which anyone can read once they are public.
-This makes smaller copies without that information and puts them in the right folder:
+1. In `Documents/Travel gallery`, make a folder named with the place, month and year, such as `Lisbon, Portugal July 2025`.
+2. Put the photos in it.
+3. Run this in the folder with the website:
 
 ```bash
-python tools/add_photos.py lisbon ~/Pictures/lisbon/*.jpg
+python tools/sync_travel.py --publish
 ```
 
-It needs Python and `pip install pillow`. Use JPG or PNG files, since browsers can't be relied on to show iPhone HEIC files.
+It makes smaller copies without the hidden information (GPS position, time and camera), adds the place to the page and pushes to `main`.
+Your originals are not changed. Leave out `--publish` to look at the result first.
+
+The first time, run `pip install pillow pillow-heif`. The script makes the `Travel gallery` folder if it is missing.
+To add a text or captions, edit `_data/travel.yml`. To remove a photo, delete it from `images/travel/` and from `Travel gallery`.
 
 ## Change the menu
 

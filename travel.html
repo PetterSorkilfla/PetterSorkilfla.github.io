@@ -8,12 +8,13 @@ description: Photos from places I have been.
     <p>Photos from places I've been.</p>
     {% unless site.data.travel.size > 0 %}<p>The first photos are on their way.</p>{% endunless %}
 </div>
-{% for trip in site.data.travel %}
+{% assign trips = site.data.travel | sort: 'date' | reverse %}
+{% for trip in trips %}
 {% assign folder = '/images/travel/' | append: trip.folder | append: '/' %}
 {% assign photos = site.static_files | where_exp: "file", "file.path contains folder" | sort: "path" %}
 <section class="trip" aria-labelledby="{{ trip.folder }}">
     <h2 id="{{ trip.folder }}">{{ trip.place | escape }}</h2>
-    {% if trip.when %}<p class="entry-info">{{ trip.when | escape }}</p>{% endif %}
+    {% if trip.date %}<p class="entry-info">{{ trip.date | append: '-01' | date: '%B %Y' }}</p>{% endif %}
     {% if trip.text %}<p class="trip-text">{{ trip.text | escape }}</p>{% endif %}
     <ul class="gallery">
     {% for photo in photos %}

@@ -1,10 +1,11 @@
-# Places on the Travel page, shown in this order (put the newest first).
+# Places on the Travel page, shown newest first.
+# tools/sync_travel.py adds new places here. You can edit them afterwards.
 # Photos are found automatically in images/travel/<folder>/ and sorted by file name.
-# Copy the example, remove the # signs and change the text. Only place and folder are required.
+# text and captions are optional. Example:
 #
 # - place: Lisbon, Portugal
-#   folder: lisbon
-#   when: July 2025
+#   folder: lisbon-portugal-2025-07
+#   date: "2025-07"
 #   text: Trams, tiles and far too many pastéis de nata.
 #   captions:
-#     01.jpg: The view from Miradouro da Graça
+#     img-01.jpg: The view from Miradouro da Graça
