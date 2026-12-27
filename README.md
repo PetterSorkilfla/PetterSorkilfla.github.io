@@ -26,4 +26,4 @@ The whole site is public, so don't put anything private here.
 ## Change the menu
 
 The menu is in `_includes/nav.html`, and the shared page frame is in `_layouts/default.html`.
-`CV.html` and `books.html` have their own frame but use the same menu.
+`CV.html`, `books.html` and `book.html` have their own frame but use the same menu.
