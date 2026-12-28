@@ -1,5 +1,6 @@
 ---
 layout: default
+main_class: front
 ---
 <div class="intro">
     <div>
@@ -12,4 +13,28 @@ layout: default
     <div class="profilepic">
         <img src="/linkedinpic.jpeg" alt="Petter Sørkilflå" width="800" height="800">
     </div>
+</div>
+{% comment %} Only shows in unserious mode {% endcomment %}
+<div class="houses">
+    <a class="house" href="/projects.html">
+        <img src="/unserious/images/house-projects.png" alt="" loading="lazy" width="120" height="104">
+        <div>
+            <h2>Projects</h2>
+            <p>Teaching a robot arm to pick up a marker.</p>
+        </div>
+    </a>
+    <a class="house" href="/books.html">
+        <img src="/unserious/images/house-books.png" alt="" loading="lazy" width="120" height="104">
+        <div>
+            <h2>Books</h2>
+            <p>What I have read, with a rating for each book.</p>
+        </div>
+    </a>
+    <a class="house" href="/brewery.html">
+        <img src="/unserious/images/house-brewery.png" alt="" loading="lazy" width="120" height="104">
+        <div>
+            <h2>Brewery</h2>
+            <p>Brews and recipes worth keeping.</p>
+        </div>
+    </a>
 </div>

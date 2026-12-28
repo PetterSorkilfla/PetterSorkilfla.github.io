@@ -110,8 +110,26 @@ h1{
 }
 
 footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: 16px 0;
     font-size: 1.4rem;
+}
+
+.mode-button{
+    padding: 6px 12px;
+    border: 2px solid var(--sage);
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--offwhite);
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.mode-button:hover{
+    background-color: var(--sage);
+    color: var(--cocoa);
 }
 
 .profilepic img{
@@ -132,6 +150,10 @@ footer{
     gap: 32px;
     align-items: center;
     justify-content: space-between;
+}
+
+.houses{
+    display: none;
 }
 
 /* Also used by the travel page */

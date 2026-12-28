@@ -1,0 +1,7 @@
+<footer>
+            <a href="https://www.linkedin.com/in/psorkilfla" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            {% if page.url == '/' or page.url == '/index.html' %}{% assign front = true %}{% endif %}
+            <button class="mode-button" type="button"{% if front %} data-front{% endif %} hidden>Unserious mode</button>
+        </footer>
