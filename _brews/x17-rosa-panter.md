@@ -12,6 +12,7 @@ volume: 5 L
 price: Trolig rundt 150 kr
 recipe: Egen improvisasjon
 brewers: Øl-kaiser
+shame: "Men det virker til at det eneste den har fått fra kirsebærene er farge. Det smaker ikke spesielt spess ass. Fet logo doe."
 ---
 ## Kommentar
 

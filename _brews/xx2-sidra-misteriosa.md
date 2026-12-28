@@ -12,6 +12,7 @@ volume: 25 L
 price: 200 kr
 recipe: Funnet på underveis
 brewers: Øl-kaiser
+shame: "Som alle andre sidere jeg har prøvd å brygge uten noen generell veiledning, så smaker det gjærete."
 ---
 ## Kommentar
 

@@ -300,6 +300,10 @@ header a:hover, header .other{
     background-color: white;
 }
 
+.brew-chart h3{
+    font-size: 1.5rem;
+}
+
 .brew-info{
     padding: 16px 20px;
 }

@@ -12,6 +12,7 @@ volume: 20 L
 price: Husker ikke men var billig
 recipe: Egen oppskrift
 brewers: Øl-kaiser
+shame: "But alas this ended in misery, med en gang jeg begynte å gå så lakk det fra boksene."
 ---
 ## Kommentar
 

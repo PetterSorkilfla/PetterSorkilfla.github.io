@@ -1,0 +1,119 @@
+---
+layout: default
+title: Brew statistics
+description: Litres, ratings and records from the brewery.
+---
+<div class="brew-head">
+    <div>
+        <p class="back"><a href="/brewery.html">← Brewery</a></p>
+        <h1>Brew statistics <span aria-hidden="true">📊</span></h1>
+    </div>
+    <img class="olkom" src="/images/olkom.png" alt="ØLkom" width="300" height="300">
+</div>
+<noscript>The statistics need JavaScript to show.</noscript>
+<ul id="facts" class="facts"></ul>
+<div class="text">
+    <h2>Ratings over time</h2>
+    <p id="unrated"></p>
+    <div id="ratings" class="chart brew-chart"></div>
+    <h2>Brews per year</h2>
+    <div id="years" class="chart brew-chart"></div>
+</div>
+
+<script>
+    // Everything here is worked out from the files in _brews, so new brews are counted automatically
+    const brews = [
+        {% assign brews = site.brews | sort: "order" %}{% for brew in brews %}
+        { title: {{ brew.title | jsonify }}, url: {{ brew.url | jsonify }}, rating: {{ brew.rating | jsonify }}, abv: {{ brew.abv | jsonify }}, volume: {{ brew.volume | jsonify }}, date: {{ brew.date_text | jsonify }} },{% endfor %}
+    ];
+
+    // The details are free text, like "sånn 8% (veldig søt)" or "3-4%", so pick out the numbers
+    function numbers(text) {
+        return (String(text ?? '').match(/\d+([.,]\d+)?/g) || []).map(n => Number(n.replace(',', '.')));
+    }
+
+    // Dates look like "Mars 2024" or "07.09.23"
+    function year(text) {
+        const match = String(text ?? '').match(/20\d\d/) || String(text ?? '').match(/\d\d$/);
+        return match ? match[0].padStart(4, '20') : 'Unknown';
+    }
+
+    for (const brew of brews) {
+        brew.rating = numbers(brew.rating)[0];
+        brew.volume = numbers(brew.volume)[0];
+        // For two numbers, like "5-6%", use the highest one
+        brew.abv = Math.max(...numbers(brew.abv));
+        brew.year = year(brew.date);
+    }
+
+    const rated = brews.filter(brew => brew.rating !== undefined);
+    const measured = brews.filter(brew => brew.volume !== undefined);
+    const sum = (list, key) => list.reduce((total, brew) => total + brew[key], 0);
+
+    function element(tag, text, className) {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+    }
+
+    function link(brew) {
+        const a = element('a', brew.title);
+        a.href = brew.url;
+        a.lang = 'nb';
+        return a;
+    }
+
+    function fact(value, ...text) {
+        const item = element('li');
+        item.append(element('strong', value), ...text);
+        document.getElementById('facts').append(item);
+    }
+
+    // All the brews that share a record
+    function record(key, pick, unit) {
+        const list = brews.filter(brew => Number.isFinite(brew[key]));
+        const value = pick(...list.map(brew => brew[key]));
+        const winners = list.filter(brew => brew[key] === value).flatMap((brew, i) => i ? [' and ', link(brew)] : [link(brew)]);
+        return [value + unit, winners];
+    }
+
+    function row(chart, label, share, value) {
+        const bar = element('div', undefined, 'bar');
+        bar.style.width = share * 100 + '%';
+        const track = element('div', undefined, 'track');
+        track.append(bar);
+        const line = element('div', undefined, 'chart-row');
+        line.append(label, track, element('strong', value));
+        document.getElementById(chart).append(line);
+    }
+
+    const [best, bestBrews] = record('rating', Math.max, '/10');
+    const [worst, worstBrews] = record('rating', Math.min, '/10');
+    const [strongest, strongestBrews] = record('abv', Math.max, '%');
+
+    fact(brews.length, 'brews so far');
+    fact(sum(measured, 'volume').toLocaleString('en') + ' L', 'brewed, from the ' + measured.length + ' brews with a noted volume');
+    fact((sum(rated, 'rating') / rated.length).toFixed(1) + '/10', 'average rating');
+    fact(best, 'Best: ', ...bestBrews);
+    fact(worst, 'Worst: ', ...worstBrews);
+    fact(strongest, 'Strongest: ', ...strongestBrews);
+
+    let current;
+    for (const brew of rated) {
+        if (brew.year !== current) {
+            current = brew.year;
+            document.getElementById('ratings').append(element('h3', current));
+        }
+        row('ratings', link(brew), brew.rating / 10, brew.rating);
+    }
+
+    const unrated = brews.length - rated.length;
+    document.getElementById('unrated').textContent = 'Oldest first, on a scale to 10.' +
+        (unrated ? ' ' + unrated + ' of the ' + brews.length + ' brews have no rating yet.' : '');
+
+    const perYear = {};
+    for (const brew of brews) perYear[brew.year] = (perYear[brew.year] || 0) + 1;
+    const most = Math.max(...Object.values(perYear));
+    for (const [name, count] of Object.entries(perYear)) row('years', element('span', name), count / most, count);
+</script>

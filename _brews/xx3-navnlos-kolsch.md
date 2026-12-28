@@ -12,6 +12,7 @@ volume: 50 L
 price: 900 kr
 recipe: Summer Kölsch (pakke)
 brewers: Øl-kaiser og Øl-kansler. Tappet av Bryggelag 1
+shame: "Derav pumpen pumpet alt væsken fra utsiden inn til maltet, som førte til at maltet kom ut i ølet. Dette medførte ekstreme mengder grums og malt-slam. Så tips lær ordentlig hvordan bruke speidel:,)"
 ---
 ## Kommentar
 

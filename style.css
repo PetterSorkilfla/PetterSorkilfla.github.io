@@ -615,6 +615,28 @@ div.cover{
     font-weight: normal;
 }
 
+.brew-links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+.brew-chart .chart-row{
+    grid-template-columns: 200px 1fr 32px;
+}
+
+.brew-chart .chart-row a{
+    font-weight: normal;
+}
+
+.brew-chart h3{
+    font-size: 1.1rem;
+}
+
+.brew-chart h3:not(:first-child){
+    margin-top: 10px;
+}
+
 .brew-sort select{
     margin-left: 6px;
     padding: 8px 10px;
@@ -694,5 +716,9 @@ div.cover{
 
     .olkom.big{
         width: 90px;
+    }
+
+    .brew-chart .chart-row{
+        grid-template-columns: 125px 1fr 26px;
     }
 }

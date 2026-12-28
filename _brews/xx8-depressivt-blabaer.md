@@ -12,6 +12,7 @@ volume: 10 L
 price: 200 kr
 recipe: Freestyle
 brewers: Øl-kaiser
+shame: "Jeg får rett og slett ikke cider til. Har prøvd så mange ganger, det skal jo ikke være så innmari vanskelig."
 ---
 ## Kommentar
 

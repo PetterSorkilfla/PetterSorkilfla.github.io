@@ -30,6 +30,8 @@ brewers: Øl-kaiser
 ...
 ```
 
+The statistics page counts new brews by itself. To put a brew in the hall of shame, add a line like `shame: "What went wrong"`. It also needs a rating.
+
 ## Change the menu
 
 The menu is in `_includes/nav.html`, and the shared page frame is in `_layouts/default.html`.

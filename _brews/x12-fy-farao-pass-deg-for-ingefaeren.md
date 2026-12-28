@@ -13,6 +13,7 @@ volume: 5 L
 price: 100 kr
 recipe: Freestyler
 brewers: Øl-kaiser
+shame: "Ble for søt, kan godt ha med varierende temperatur, ergo dårlig forhold for gjæren."
 ---
 ## Kommentar
 
