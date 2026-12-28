@@ -3,10 +3,15 @@ layout: default
 title: Brewery
 description: Brews and recipes worth keeping.
 ---
-<h1>Brewery <span aria-hidden="true">🍺</span></h1>
+<div class="brew-head">
+    <div class="text">
+        <h1>Brewery <span aria-hidden="true">🍺</span></h1>
+        <p>Brews and recipes worth keeping. The recipes are in Norwegian. <span aria-hidden="true">🍻</span></p>
+        <p><a href="/beer-calculator.html">Work out the alcohol from OG and FG →</a></p>
+    </div>
+    <img class="olkom big" src="/images/olkom.png" alt="ØLkom" width="300" height="300">
+</div>
 <div class="text">
-    <p>Brews and recipes worth keeping. The recipes are in Norwegian. <span aria-hidden="true">🍻</span></p>
-    <p><a href="/beer-calculator.html">Work out the alcohol from OG and FG →</a></p>
     <label class="brew-sort" hidden>Sort by
         <select id="brew-sort">
             <option value="best">Highest rating</option>
@@ -18,7 +23,7 @@ description: Brews and recipes worth keeping.
     {% assign brews = site.brews | sort: "order" | reverse %}
     {% for brew in brews %}
     <a class="project-card brew-card" lang="nb" href="{{ brew.url }}" data-order="{{ brew.order }}"{% if brew.rating %} data-rating="{{ brew.rating | split: "/" | first }}"{% endif %}>
-        {% if brew.image %}<img src="{{ brew.image }}" alt="" loading="lazy">{% endif %}
+        <img src="{{ brew.image | default: '/images/olkom.png' }}" alt="" loading="lazy">
         <div>
             <h2>{{ brew.title }} <span class="brew-code">{{ brew.code }}</span></h2>
             <p>{{ brew.style }}{% if brew.style and brew.abv %} · {% endif %}{{ brew.abv }}{% if brew.date_text %}<br>{{ brew.date_text }}{% endif %}</p>
