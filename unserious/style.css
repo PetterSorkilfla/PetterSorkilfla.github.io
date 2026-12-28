@@ -137,11 +137,6 @@ header a:hover, header .other{
     text-decoration-color: var(--gold);
 }
 
-.home a{
-    font-size: 1.5rem;
-    font-style: normal;
-}
-
 /* Frame around cards and boxes */
 .intro, .house, .project-card, .books a, .calculator, .chart, .facts li, .brew-info{
     background-color: var(--cream);

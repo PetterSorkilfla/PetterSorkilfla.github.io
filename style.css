@@ -88,11 +88,14 @@ header{
     padding: 0.3rem 0;
 }
 
-.home a{
-    font-size: larger;
-    font-style: italic;
-    font-weight: bold;
-    text-decoration: none;
+/* The logo is too dark for the bar, so it sits on a white circle */
+.home img{
+    display: block;
+    width: 44px;
+    height: 44px;
+    padding: 5px;
+    border-radius: 50%;
+    background-color: white;
 }
 
 .text{
@@ -228,6 +231,12 @@ footer{
 }
 
 @media (max-width: 560px){
+    .home img{
+        width: 34px;
+        height: 34px;
+        padding: 4px;
+    }
+
     .intro{
         flex-direction: column;
         align-items: stretch;
