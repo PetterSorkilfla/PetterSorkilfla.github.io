@@ -6,7 +6,8 @@ image: /images/brews/x19.jpg
 image_alt: To tegnede engelske fotballsupportere på en stadion, den ene med tromme og «Beer»-tatovering, den andre i «Ingerland»-drakt
 style: Engelsk Pale Ale
 date_text: Mars 2024
-rating: 7/10 (CAM ON/10)
+rating: 7/10
+list_rating: CAM ON/10
 abv: 4.0%
 og: "1.040"
 volume: 21 L

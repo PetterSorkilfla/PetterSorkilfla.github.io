@@ -29,7 +29,7 @@ description: Brews and recipes worth keeping.
         <div>
             <h2>{{ brew.title }} <span class="brew-code">{{ brew.code }}</span></h2>
             <p>{{ brew.style }}{% if brew.style and brew.abv %} · {% endif %}{{ brew.abv }}{% if brew.date_text %}<br>{{ brew.date_text }}{% endif %}</p>
-            {% if brew.rating %}<span><span aria-hidden="true">🍺</span> {{ brew.rating }}</span>{% endif %}
+            {% if brew.rating %}<span><span aria-hidden="true">🍺</span> {{ brew.list_rating | default: brew.rating }}</span>{% endif %}
         </div>
     </a>
     {% endfor %}

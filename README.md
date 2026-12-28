@@ -32,6 +32,8 @@ brewers: Øl-kaiser
 
 The statistics page counts new brews by itself. To put a brew in the hall of shame, add a line like `shame: "What went wrong"`. It also needs a rating.
 
+To show something else than the rating in the brewery list, add a line like `list_rating: CAM ON/10`. The brew's own page, the sorting and the statistics still use `rating`.
+
 ## Change the menu
 
 The menu is in `_includes/nav.html`, and the shared page frame is in `_layouts/default.html`.
