@@ -3,5 +3,5 @@
                 <i class="fab fa-linkedin"></i>
             </a>
             {% if page.url == '/' or page.url == '/index.html' %}{% assign front = true %}{% endif %}
-            <button class="mode-button" type="button"{% if front %} data-front{% endif %} hidden>Unserious mode</button>
+            <a class="mode-button" href="/?unserious"{% if front %} data-front{% endif %} hidden>Unserious mode</a>
         </footer>

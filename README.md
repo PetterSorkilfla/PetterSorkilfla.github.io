@@ -37,6 +37,6 @@ The menu is in `_includes/nav.html`, and the shared page frame is in `_layouts/d
 
 ## Serious and unserious mode
 
-The button at the bottom of the front page switches the look of the whole site. `mode.js` does the switching, and the choice is saved in the visitor's browser. The site is serious until someone presses the button.
+The button at the bottom of the front page opens the unserious version, which has its own address: the same page with `?unserious` at the end. `mode.js` does the switching. Nothing is saved in the browser, so a normal link is always serious.
 
 `style.css` is always used. Unserious mode adds `unserious/style.css` on top, so new pages work in both. The scenery and fonts are in `unserious/` too.

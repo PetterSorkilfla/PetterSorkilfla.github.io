@@ -124,7 +124,12 @@ footer{
     background-color: transparent;
     color: var(--offwhite);
     font-size: 0.95rem;
-    cursor: pointer;
+    font-weight: normal;
+    text-decoration: none;
+}
+
+.mode-button[hidden]{
+    display: none;
 }
 
 .mode-button:hover{
