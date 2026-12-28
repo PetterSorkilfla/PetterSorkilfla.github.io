@@ -39,7 +39,9 @@ description: Litres, ratings and records from the brewery.
     }
 
     for (const brew of brews) {
-        brew.rating = numbers(brew.rating)[0];
+        brew.ratingText = brew.rating;
+        // A rating like CAM ON/10 has no score to count
+        brew.rating = /^\d/.test(brew.rating) ? numbers(brew.rating)[0] : undefined;
         brew.volume = numbers(brew.volume)[0];
         // For two numbers, like "5-6%", use the highest one
         brew.abv = Math.max(...numbers(brew.abv));
@@ -74,7 +76,8 @@ description: Litres, ratings and records from the brewery.
     function record(key, pick, unit) {
         const list = brews.filter(brew => Number.isFinite(brew[key]));
         const value = pick(...list.map(brew => brew[key]));
-        const winners = list.filter(brew => brew[key] === value).flatMap((brew, i) => i ? [' and ', link(brew)] : [link(brew)]);
+        const winners = list.filter(brew => brew[key] === value).flatMap((brew, i, all) =>
+            [i === 0 ? '' : i === all.length - 1 ? ' and ' : ', ', link(brew)]);
         return [value + unit, winners];
     }
 
@@ -108,9 +111,13 @@ description: Litres, ratings and records from the brewery.
         row('ratings', link(brew), brew.rating / 10, brew.rating);
     }
 
-    const unrated = brews.length - rated.length;
-    document.getElementById('unrated').textContent = 'Oldest first, on a scale to 10.' +
-        (unrated ? ' ' + unrated + ' of the ' + brews.length + ' brews have no rating yet.' : '');
+    const note = document.getElementById('unrated');
+    note.append('Oldest first, on a scale to 10.');
+    const unrated = brews.filter(brew => !brew.ratingText).length;
+    if (unrated) note.append(' Brews without a rating yet: ' + unrated + '.');
+    for (const brew of brews) {
+        if (brew.ratingText && brew.rating === undefined) note.append(' ', link(brew), ' got ' + brew.ratingText + ', which is off the chart.');
+    }
 
     const perYear = {};
     for (const brew of brews) perYear[brew.year] = (perYear[brew.year] || 0) + 1;

@@ -6,6 +6,7 @@ image: /images/brews/x37.jpg
 image_alt: Muskuløs elg som setter en diger sprøyte i sin egen skulder, med et ølkrus på bordet foran seg
 style: APA SMaSH - Bålbrus ish
 date_text: Mars 2025
+rating: 7/10 (8/10 - 1 siden eksploderte)
 og: "1.050"
 volume: 56 L
 price: 1037 kr

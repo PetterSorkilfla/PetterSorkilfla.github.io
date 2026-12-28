@@ -4,6 +4,7 @@ code: X31
 order: 31
 style: Red Ale (opptaksøl)
 date_text: August 2024
+rating: 7.9/10
 og: "1.042"
 volume: 50 L
 brewers: Ølkomstyret

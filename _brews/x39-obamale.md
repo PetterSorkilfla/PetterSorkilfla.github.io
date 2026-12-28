@@ -6,6 +6,7 @@ image: /images/brews/x39.jpg
 image_alt: Etikett med en tegnet, smilende Barack Obama foran bikuber, med en bie og en honningskje, og teksten «ObamAle Honey Ale»
 style: Honey ale
 date_text: Mars 2025
+rating: 5.7/10
 abv: 5.3%
 og: "1.050"
 volume: 50 L

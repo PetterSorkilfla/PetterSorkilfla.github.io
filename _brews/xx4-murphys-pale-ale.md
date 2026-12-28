@@ -6,11 +6,13 @@ image: /images/brews/xx4.jpg
 image_alt: Memecollage med eksplosjon, bryggemaskin, gråtende katt, hunden fra «This is fine» og forbudsskilt over StarSan
 style: APA
 date_text: Mars - april 2023
+rating: 5/10
 abv: 5,0 %
 volume: 50 L
 price: 858 kr
 recipe: Adventure Pale Ale (pakke)
 brewers: Øl-kaiser og Øl-kansler
+shame: "Alt som kunne gå galt, gikk galt. Eller, nesten ihvertfall."
 ---
 ## Kommentar
 

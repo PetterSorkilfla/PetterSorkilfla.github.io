@@ -6,6 +6,7 @@ image: /images/brews/x32.jpg
 image_alt: Grønn etikett med en ølflaske foran fjell og solstråler, og «PrimaVera» og «Pale Ale» skrevet to ganger hver
 style: Smash ale (genvors-øl)
 date_text: September 2024
+rating: 7/10
 abv: ca. 4.5%
 og: "1.042"
 fg: "1.008"

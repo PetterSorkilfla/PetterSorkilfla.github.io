@@ -4,6 +4,7 @@ code: X23
 order: 23
 style: American Pale Ale
 date_text: Mars 2024
+rating: 8/10
 abv: 5.12%
 og: "1.044"
 fg: "1.005"

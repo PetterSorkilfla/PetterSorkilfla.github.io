@@ -4,6 +4,7 @@ code: X27
 order: 27
 style: New Zealand Pilsner
 date_text: April 2024
+rating: 5.8/10
 og: "1.042"
 volume: 45 L
 price: 712 kr

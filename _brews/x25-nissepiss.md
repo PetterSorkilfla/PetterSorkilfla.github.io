@@ -6,6 +6,7 @@ image: /images/brews/x25.jpg
 image_alt: "Blid nisse med norsk flagg på lua og en halvliter i hånda, med teksten «Rødt, hvitt og godt» og «Brygget med kjærlighet»"
 style: Norsk Pale Ale
 date_text: April 2024
+rating: 6.7/10
 volume: 50 L
 price: 880 kr
 recipe: Egen oppskrift

@@ -6,6 +6,7 @@ image: /images/brews/x38.jpg
 image_alt: Tegning av et smilende brudepar med øl og roser foran seg, og teksten «Ale you need is love»
 style: SMaSH Pale ale
 date_text: Mars 2025
+rating: 9/10
 abv: 4.7%
 og: "1.042"
 fg: "1.006"

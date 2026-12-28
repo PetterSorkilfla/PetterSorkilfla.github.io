@@ -6,6 +6,7 @@ image: /images/brews/x20.jpg
 image_alt: "Rødmusset mann med en stor halvliter og teksten «Chewsday? Fine day for a pint innit?»"
 style: Engelsk Indian Pale Ale
 date_text: Mars 2024
+rating: 6/10
 abv: 4.2%
 og: "1.040"
 volume: 21 L

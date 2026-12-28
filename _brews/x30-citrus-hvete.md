@@ -4,6 +4,7 @@ code: X30
 order: 30
 style: Citrus Hveteøl (opptaksøl)
 date_text: August 2024
+rating: 4.5/10
 og: "1.038"
 volume: 50 L
 price: 1107 kr

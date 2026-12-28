@@ -22,7 +22,9 @@ description: Brews and recipes worth keeping.
     </label>
     {% assign brews = site.brews | sort: "order" | reverse %}
     {% for brew in brews %}
-    <a class="project-card brew-card" lang="nb" href="{{ brew.url }}" data-order="{{ brew.order }}"{% if brew.rating %} data-rating="{{ brew.rating | split: "/" | first }}"{% endif %}>
+    {% comment %} A rating without a number, like CAM ON/10, can't be sorted {% endcomment %}
+    {% assign score = brew.rating | split: "/" | first %}{% assign number = score | plus: 0 %}
+    <a class="project-card brew-card" lang="nb" href="{{ brew.url }}" data-order="{{ brew.order }}"{% if number > 0 or score == "0" %} data-rating="{{ score }}"{% endif %}>
         <img src="{{ brew.image | default: '/images/olkom.png' }}" alt="" loading="lazy">
         <div>
             <h2>{{ brew.title }} <span class="brew-code">{{ brew.code }}</span></h2>
