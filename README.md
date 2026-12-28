@@ -33,4 +33,4 @@ brewers: Øl-kaiser
 ## Change the menu
 
 The menu is in `_includes/nav.html`, and the shared page frame is in `_layouts/default.html`.
-`CV.html`, `books.html` and `book.html` have their own frame but use the same menu.
+`books.html` and `book.html` have their own frame but use the same menu.

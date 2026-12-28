@@ -325,6 +325,63 @@ div.cover{
     white-space: pre-line;
 }
 
+/* CV */
+.cv-page{
+    line-height: 1.5;
+}
+
+.cv-page h2{
+    margin-top: 2.2rem;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--linkc);
+}
+
+.cv-intro{
+    margin-top: 12px;
+}
+
+.cv{
+    list-style: none;
+}
+
+.cv li{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 24px;
+    margin-top: 18px;
+}
+
+.cv h3{
+    font-size: 1.05rem;
+}
+
+.cv-date{
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.cv-text{
+    grid-column: 1 / -1;
+    margin-top: 4px;
+}
+
+.cv-skills div{
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.cv-skills dt{
+    font-weight: bold;
+}
+
+@media (max-width: 560px){
+    .cv li{
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Projects */
 .project-card{
     display: flex;

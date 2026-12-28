@@ -1,41 +1,154 @@
 ---
+layout: default
 title: CV
+description: Education, experience and skills. Electrical power engineering student at NTNU.
+main_class: cv-page
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV – Petter Sørkilflå</title>
-    {% include meta.html %}
-    <link rel="stylesheet" href="style.css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head>
-<body>
-    <div class="repper">
-        <header>
-            <div  class="home">
-                <a href="/" >Ω</a>
-            </div>
-            {% include nav.html %}
-        </header>
-
-        <main>
-
-            <h1>
-                CV
-            </h1>
-            <div class="text">
-                <h2>
-                </h2>
-            </div>
-        </main>
-
-        <footer>
-            <a href="https://www.linkedin.com/in/psorkilfla" target="_blank" aria-label="LinkedIn">
-                <i class="fab fa-linkedin"></i>
-            </a>
-        </footer>
-    </div>
-</body>
-</html>
+<h1>CV</h1>
+<p class="cv-intro">Electrical power engineering student at NTNU, currently on exchange in Taiwan. You can reach me on <a href="https://www.linkedin.com/in/psorkilfla">LinkedIn</a>.</p>
+<h2>Education</h2>
+<ul class="cv">
+    <li>
+        <div>
+            <h3>Master of Science in Electrical Power Engineering</h3>
+            <p class="cv-place">Norwegian University of Science and Technology (NTNU)</p>
+        </div>
+        <p class="cv-date">Aug 2023 – Jun 2028</p>
+        <p class="cv-text">Specializing in electrical power engineering and control systems.</p>
+    </li>
+    <li>
+        <div>
+            <h3>Exchange year, Electrical Engineering</h3>
+            <p class="cv-place">Yuan Ze University, Taiwan</p>
+        </div>
+        <p class="cv-date">Sep 2026 – Jun 2027</p>
+        <p class="cv-text">Focusing on power electronics, reinforcement learning and photovoltaic devices.</p>
+    </li>
+    <li>
+        <div>
+            <h3>Bachelor in Economics</h3>
+            <p class="cv-place">NTNU</p>
+        </div>
+        <p class="cv-date">Jan 2024 – Present</p>
+        <p class="cv-text">Taken alongside the master's degree, to better understand the economic conditions of the energy and environmental sectors.</p>
+    </li>
+    <li>
+        <div>
+            <h3>Preparatory course for engineering</h3>
+            <p class="cv-place">NTNU</p>
+        </div>
+        <p class="cv-date">Aug 2022 – Jun 2023</p>
+    </li>
+    <li>
+        <div>
+            <h3>Sports high school</h3>
+            <p class="cv-place">Lørenskog videregående skole</p>
+        </div>
+        <p class="cv-date">Aug 2015 – Jul 2018</p>
+    </li>
+</ul>
+<h2>Relevant experience</h2>
+<ul class="cv">
+    <li>
+        <div>
+            <h3>Summer Research Intern</h3>
+            <p class="cv-place">SINTEF Energy – Smart Control of Hybrid Energy Storage</p>
+        </div>
+        <p class="cv-date">Summer 2026</p>
+        <p class="cv-text">Worked on real-time simulation of an EV charging station with RT-LAB/OPAL-RT. Adapted a Simulink/Simscape model for hardware-in-the-loop testing, and built a Python GUI for parameter control, live monitoring, data visualization and logging.</p>
+    </li>
+    <li>
+        <div>
+            <h3>Electrical Engineer</h3>
+            <p class="cv-place">NordlysNTNU, student organization</p>
+        </div>
+        <p class="cv-date">Sep 2025 – Jun 2026</p>
+        <p class="cv-text">The team builds a solar-powered race car that competes against teams from around the world. My main responsibility was developing our own MPPT (Maximum Power Point Tracker).</p>
+    </li>
+    <li>
+        <div>
+            <h3>Teaching assistant, Control Systems (TTK4105)</h3>
+            <p class="cv-place">NTNU</p>
+        </div>
+        <p class="cv-date">Jan 2026 – May 2026</p>
+        <p class="cv-text">Guided students in exercise hours, helped with grading and gave feedback.</p>
+    </li>
+    <li>
+        <div>
+            <h3>Corporate Relations Representative</h3>
+            <p class="cv-place">EMIL-LINK, student association</p>
+        </div>
+        <p class="cv-date">Sep 2023 – Aug 2025</p>
+        <p class="cv-text">Kept in contact with companies and organized corporate events, a key source of income for the association.</p>
+    </li>
+    <li>
+        <div>
+            <h3>Professional Soldier</h3>
+            <p class="cv-place">Norwegian Armed Forces</p>
+        </div>
+        <p class="cv-date">Aug 2019 – Jul 2022</p>
+        <p class="cv-text">Operated and maintained heavy vehicles and led physical training. Includes a six-month NATO deployment abroad.</p>
+    </li>
+</ul>
+<h2>Skills</h2>
+<dl class="cv-skills">
+    <div><dt>Programming</dt><dd>MATLAB, Simulink, Python, C++</dd></div>
+    <div><dt>Software</dt><dd>Altium, LaTeX, Microsoft Office</dd></div>
+    <div><dt>Languages</dt><dd>Norwegian, English, Chinese (2 years in high school)</dd></div>
+</dl>
+<h2>Other experience</h2>
+<ul class="cv">
+    <li>
+        <div>
+            <h3>Leader</h3>
+            <p class="cv-place">ØLkom, student committee</p>
+        </div>
+        <p class="cv-date">Jan 2025 – May 2026</p>
+        <p class="cv-text">Responsible for a committee of more than 50 members. Led a core team of five and was the main contact for other committees.</p>
+    </li>
+    <li>
+        <div>
+            <h3>Financial Manager</h3>
+            <p class="cv-place">ØLkom, student committee</p>
+        </div>
+        <p class="cv-date">Jan 2024 – Dec 2024</p>
+    </li>
+    <li>
+        <div>
+            <h3>Group Fitness Instructor</h3>
+            <p class="cv-place">3T Gym, Solsiden</p>
+        </div>
+        <p class="cv-date">Jun 2025 – Present</p>
+    </li>
+    <li>
+        <div>
+            <h3>Receptionist, part-time</h3>
+            <p class="cv-place">3T Gym, Solsiden</p>
+        </div>
+        <p class="cv-date">Sep 2022 – Present</p>
+        <p class="cv-text">Customer service, daily operations, equipment maintenance and member follow-up alongside my studies.</p>
+    </li>
+    <li>
+        <div>
+            <h3>Instructor course</h3>
+            <p class="cv-place">Norwegian Armed Forces</p>
+        </div>
+        <p class="cv-date">Jun 2022</p>
+        <p class="cv-text">General instruction methods, including course setup and presentations.</p>
+    </li>
+    <li>
+        <div>
+            <h3>Compulsory military service</h3>
+            <p class="cv-place">Norwegian Armed Forces</p>
+        </div>
+        <p class="cv-date">Aug 2018 – Jul 2019</p>
+    </li>
+    <li>
+        <div>
+            <h3>Service Employee</h3>
+            <p class="cv-place">SSP – The Food Travel Experts, Gardermoen</p>
+        </div>
+        <p class="cv-date">Oct 2016 – Jun 2018</p>
+        <p class="cv-text">Barista and cashier, and helped with warehouse logistics.</p>
+    </li>
+</ul>
